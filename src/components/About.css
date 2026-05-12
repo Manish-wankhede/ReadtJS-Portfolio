@@ -124,6 +124,56 @@
   border-radius: 50%;
 }
 
+/*--------dark mode--------*/
+.section.dark-mode {
+  background-color: #0d0d0d;
+}
+
+.section.dark-mode #about {
+  background-color: #0d0d0d;
+}
+
+.section.dark-mode .container {
+  background-color: #0d0d0d;
+}
+
+.section.dark-mode .top-header h1 {
+  color: #ffffff;
+}
+
+.section.dark-mode .about-content {
+  background-color: #1a1a1a;
+}
+
+.section.dark-mode .about-text h2 {
+  color: #ffffff;
+}
+
+.section.dark-mode .about-text p {
+  color: #ffffff;
+}
+
+.section.dark-mode .timeline-wrap h2 {
+  color: #ffffff;
+}
+
+.section.dark-mode .timeline-item .timeline-card {
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section.dark-mode .timeline-card h3 {
+  color: #ffffff;
+}
+
+.section.dark-mode .timeline-card p {
+  color: #e0e0e0;
+}
+
+.section.dark-mode .timeline-years {
+  color: #00d4ff;
+}
+
 @media only screen and (max-width: 1024px) {
   .about-header h1 {
     font-size: 28px;

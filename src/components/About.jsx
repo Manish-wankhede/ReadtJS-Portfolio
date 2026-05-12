@@ -21,7 +21,7 @@ function About() {
     ]
 
     return (
-        <section className="section" id="about">
+        <section className="section dark-mode" id="about">
             <div className="container">
                 <div className="top-header">
                     <h1>About Me</h1>
