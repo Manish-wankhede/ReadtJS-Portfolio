@@ -10,6 +10,7 @@
   --nav-color: #fff;
   --nav-icon: #000;
   --logo-icon: #000;
+  --logo-color: #000;
 
   --text-color: #444444;
   --color-white: #242526;
@@ -32,6 +33,7 @@ body.dark {
   --text-color: #fff;
 
   --nav-icon: #fff;
+  --logo-icon: #fff;
   --logo-color: #fff;
   --icon-color: #8749f2;
   --mode-color: #fff;
@@ -50,22 +52,24 @@ nav {
   line-height: 80px;
   background: var(--nav-color);
   padding-inline: 5vw;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  z-index: 100;
+  transition: box-shadow 0.3s ease;
+  z-index: 1000;
   top: 0;
+  left: 0;
+  right: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Hide navbar on scroll down */
 nav.hidden {
-  transform: translateY(-100%);
-  box-shadow: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Show navbar on scroll up */
 nav.visible {
-  transform: translateY(0);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
@@ -82,7 +86,7 @@ nav.visible {
 .nav-name {
   font-size: 30px;
   font-weight: 600;
-  color: var(--logo-icon);
+  color: var(--logo-color);
 }
 
 .nav-menu,
@@ -127,21 +131,29 @@ nav.visible {
   color: var(--nav-icon);
 }
 
-.active-link {
+.nav-link {
   position: relative;
-  color: var(--first-color);
-  transition: 0.3s;
+  transition: color 0.3s ease;
 }
 
-.active-link::after {
+.nav-link::after {
   content: "";
   position: absolute;
   left: 50%;
   bottom: -15px;
-  transform: translate(-50%, -50%);
-  width: 50px;
+  transform: translateX(-50%);
+  width: 0;
   height: 2px;
   background: var(--first-color);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--first-color);
+}
+
+.nav-link:hover::after {
+  width: 50px;
 }
 
 /*---------Mode--------*/
@@ -167,6 +179,7 @@ nav.visible {
 .moon-sun :is(#moon, #sun) {
   position: fixed;
   transition: 0.2s ease-in-out;
+  color: #000;
 }
 
 #sun {
@@ -175,6 +188,7 @@ nav.visible {
 
 body.dark #sun {
   opacity: 1;
+  color: #000;
 }
 
 body.dark #moon {
@@ -225,7 +239,8 @@ body.dark #moon {
   }
 
   .nav-link:hover {
-    background: #f0f0f0;
+    background: transparent;
+    color: var(--first-color);
   }
 
   .menu-toggle {

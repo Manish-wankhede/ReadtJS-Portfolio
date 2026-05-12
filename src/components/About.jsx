@@ -2,21 +2,23 @@ import React from 'react'
 import './About.css'
 
 function About() {
-    const skills = [
-        { title: 'HTML', percentage: 80 },
-        { title: 'CSS', percentage: 80 },
-        { title: 'Java', percentage: 60 },
-        { title: 'JavaScript', percentage: 40 },
-        { title: 'ReactJs', percentage: 30 }
+    const education = [
+        {
+            title: 'SSVPSS Bapusaheb Shivajirao Deore College of Engineering Dhule',
+            years: '2020 — 2024',
+            description: 'Bachelor of Technology in Computer Science with a focus on web development and software engineering.',
+        },
+        {
+            title: 'R.D.M.P Highschool & Jr College, Dondaicha',
+            years: '2018 — 2020',
+            description: 'Higher Secondary Certificate in Science with Computer Science and Mathematics.',
+        },
+        {
+            title: 'A.M.Bagul Highschool, Malpur',
+            years: '2016 — 2018',
+            description: 'Secondary School Certificate with strong academic performance in Science and English.',
+        },
     ]
-
-    const skillClasses = {
-        'HTML': 'html',
-        'CSS': 'css',
-        'Java': 'java',
-        'JavaScript': 'javascript',
-        'ReactJs': 'node'
-    }
 
     return (
         <section className="section" id="about">
@@ -24,26 +26,21 @@ function About() {
                 <div className="top-header">
                     <h1>About Me</h1>
                 </div>
-                <div className="row">
-                    <div className="col">
-                        <div className="about-info">
-                            <figure className="about-me">
-                                <figcaption>
-                                    <img src="/profile-photo.png" alt="Manish Wankhede" className="profile" />
-                                    <h2>Web Developer</h2>
-                                    <p>My name is Manish Wankhede! As a fresher in Web Development, you'll play a crucial role in the creation and maintenance of websites and web applications. This role is perfect for someone who is passionate about technology and eager to learn the ins and outs of web development...</p>
-                                </figcaption>
-                            </figure>
-                        </div>
+                <div className="about-content">
+                    <div className="about-text">
+                        <h2>Web Developer</h2>
+                        <p>
+                            My name is Manish Wankhede! As a fresher in Web Development, I am passionate about creating modern, responsive websites and web applications. I enjoy learning new technologies and building projects that deliver great user experiences.
+                        </p>
                     </div>
-                    <div className="skill">
-                        {skills.map((skill, index) => (
-                            <div key={index} className="skill-box">
-                                <span className="title">{skill.title}</span>
-                                <div className="skill-bar">
-                                    <span className={`skill-per ${skillClasses[skill.title]}`}>
-                                        <span className="tooltip">{skill.percentage}%</span>
-                                    </span>
+                    <div className="timeline-wrap">
+                        <h2>Education</h2>
+                        {education.map((edu, index) => (
+                            <div key={index} className="timeline-item">
+                                <div className="timeline-card">
+                                    <h3>{edu.title}</h3>
+                                    <span className="timeline-years">{edu.years}</span>
+                                    <p>{edu.description}</p>
                                 </div>
                             </div>
                         ))}

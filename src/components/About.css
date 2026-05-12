@@ -1,183 +1,308 @@
-/*--------about info--------*/
-.about-info {
-  position: relative;
+/*--------about section--------*/
+.about-content {
+  display: grid;
+  grid-template-columns: 2fr 3.3fr;
+  gap: 67px;
+  align-items: flex-start;
+  padding: 30px;
+  border-radius: 30px;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-text p {
+  color: #000;
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.highlight-cyan {
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.highlight-green {
+  color: #54ff61;
+  font-weight: 600;
+}
+
+.highlight-magenta {
+  color: #e945b8;
+  font-weight: 600;
+}
+
+/*--------about cards--------*/
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.about-card {
+  background: rgba(12, 13, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-head {
   display: flex;
   align-items: center;
-  flex-direction: column;
-  padding-block: 45px;
-  padding-inline: 35px;
-  border: 2px solid #fff;
-  background: transparent;
-  box-shadow: 1px 8px 10px 2px #aaa;
-  border-radius: 20px;
-  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.about-me * {
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-transition: all 0.25s ease;
-  transition: all 0.25s ease;
-}
-
-.about-info figcaption {
-  width: 100%;
-  padding: 25px;
-  position: relative;
-}
-
-.about-me .profile {
+.card-icon {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  position: absolute;
-  bottom: 100%;
-  left: 20px;
-  z-index: 1;
-  background-color: #fff;
-  max-width: 90px;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(135, 73, 242, 0.15);
+  color: #74ff88;
+  border: 1px solid rgba(135, 73, 242, 0.4);
 }
 
-.about-me h2 {
-  color: var(--text-color);
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.about-me p {
-  margin-top: 10px;
-  color: var(--text-color);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.about-info .about-me-btn {
-  text-decoration: none;
-  font-size: 15px;
-  padding: 10px 20px;
-  cursor: pointer;
-  border: none;
-  border-radius: 20px;
-  background: #8749f2;
+.card-title {
   color: #fff;
-  margin-top: 20px;
-  font-weight: 500;
-  transition: all 0.5s ease;
+  font-size: 18px;
+  font-weight: 700;
+  flex: 1;
 }
 
-/*--------skill-box--------*/
-.skill {
-  position: relative;
-  max-width: 600px;
-  width: 100%;
-  background: transparent;
-  box-shadow: 1px 8px 10px 2px #aaa;
-  padding: 10px 20px;
-  border: 2px solid #fff;
-  border-radius: 20px;
-}
-
-.skill .skill-box {
-  width: 100%;
-  margin: 25px 0;
-}
-
-.skill-box .title {
-  display: block;
-  font-size: 14px;
+.card-percent {
+  color: #54ff61;
   font-weight: 600;
-  color: var(--text-color);
 }
 
-.skill-box .skill-bar {
-  height: 8px;
+.card-progress {
   width: 100%;
-  border-radius: 6px;
-  margin-top: 6px;
-  background: rgba(0, 0, 0, 0.1);
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
 }
 
-.skill-box .skill-per {
-  position: relative;
+.card-progress-fill {
   display: block;
   height: 100%;
-  width: 90%;
-  border-radius: 6px;
-  background-color: #8749f2;
-  animation: progress 0.4s ease-in-out forwards;
-  opacity: 0;
+  background: linear-gradient(90deg, #3dd1ff, #8749f2, #ca5cff);
+  border-radius: 999px;
 }
 
-.skill-per.html {
-  animation-delay: 0.1s;
-  width: 80%;
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.skill-per.css {
-  animation-delay: 0.1s;
-  width: 70%;
+.card-list li {
+  position: relative;
+  color: rgba(255, 255, 255, 0.75);
+  padding-left: 22px;
+  margin-bottom: 10px;
+  font-size: 14px;
 }
 
-.skill-per.java {
-  animation-delay: 0.1s;
-  width: 60%;
-}
-
-.skill-per.javascript {
-  animation-delay: 0.1s;
-  width: 40%;
-}
-
-.skill-per.node {
-  animation-delay: 0.1s;
-  width: 30%;
-}
-
-@keyframes progress {
-  0% {
-    width: 0;
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.skill-per .tooltip {
+.card-list li::before {
+  content: "";
   position: absolute;
-  right: -14px;
-  top: -28px;
-  font-size: 9px;
-  color: #fff;
-  padding: 2px 6px;
-  border-radius: 20px;
-  background: #8749f2;
-  z-index: 1;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: #c36cff;
+  border-radius: 50%;
+}
+
+@media only screen and (max-width: 1024px) {
+  .about-header h1 {
+    font-size: 28px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
 }
 
 @media only screen and (max-width: 900px) {
-  .about-info,
-  .contact-info {
-    width: 100%;
+  .about-header {
+    margin-bottom: 40px;
+  }
+
+  .about-header h1 {
+    font-size: 26px;
+  }
+
+  .about-number {
+    font-size: 24px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
   }
 }
 
 @media only screen and (max-width: 768px) {
-  .skill {
-    margin-top: 30px;
+  .about-header {
+    margin-bottom: 30px;
   }
-}
 
-@media (max-width: 768px) {
+  .about-header h1 {
+    font-size: 22px;
+  }
+
+  .about-number {
+    font-size: 20px;
+  }
+
   .about-content {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .about-stats {
-    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .about-text p {
-    font-size: 1rem;
+    font-size: 14px;
+    line-height: 1.7;
   }
+
+  .card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .card-percent {
+    align-self: flex-end;
+    margin-top: -28px;
+  }
+}
+
+.timeline-wrap {
+  display: grid;
+  gap: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -4px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffe77a;
+  box-shadow: 0 0 0 4px rgba(255, 231, 122, 0.12);
+}
+
+.timeline-card {
+  background: linear-gradient(
+    135deg,
+    rgba(135, 73, 242, 0.05) 0%,
+    rgba(124, 58, 237, 0.05) 100%
+  );
+  border: 1px solid rgba(135, 73, 242, 0.15);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.timeline-card h3 {
+  color: #000;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.timeline-years {
+  display: inline-block;
+  color: #000000;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.timeline-card p {
+  color: #000;
+  margin: 0;
+  line-height: 1.75;
+}
+
+.about-text h2 {
+  color: #000;
+  margin-bottom: 10px;
+}
+
+body.dark .about-content {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.dark .about-text h2,
+body.dark .about-text p,
+body.dark .timeline-card h3,
+body.dark .timeline-years,
+body.dark .timeline-card p {
+  color: #fff;
+}
+
+body.dark .timeline-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+@media only screen and (max-width: 900px) {
+  .timeline-wrap {
+    padding-left: 20px;
+  }
+
+  .timeline-card {
+    padding: 20px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .timeline-wrap {
+    padding-left: 16px;
+  }
+
+  .timeline-card {
+    padding: 18px;
+  }
+}
+
+/* Dark mode styles for About section */
+body.dark .about-content {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark .timeline-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+body.dark .timeline-line {
+  background: rgba(0, 0, 0, 0.1);
 }

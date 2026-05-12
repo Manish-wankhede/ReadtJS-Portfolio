@@ -36,7 +36,7 @@ function Skills() {
                     ))}
                 </div>
 
-                <div className="skill-bars">
+                {/* <div className="skill-bars">
                     <div className="skill-bar-item fade-in-up">
                         <div className="skill-bar-header">
                             <span>React</span>
@@ -76,7 +76,7 @@ function Skills() {
                             <div className="skill-progress" style={{ width: '80%' }}></div>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </div>
         </section>
     )

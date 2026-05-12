@@ -168,10 +168,9 @@ textarea:focus {
   .form-button > .btn {
     margin-left: 0;
     width: 100%;
+    align-self: flex-start;
+    margin-top: 10px;
   }
-}
-  align-self: flex-start;
-  margin-top: 10px;
 }
 
 @media (max-width: 768px) {

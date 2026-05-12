@@ -67,7 +67,7 @@ function Header() {
                 <ul className="nav_menu_list">
                     {navLinks.map((link, index) => (
                         <li key={index} className="nav_list">
-                            <a href={link.href} className="nav-link active-link" onClick={() => handleNavClick(link.href.substring(1))}>
+                            <a href={link.href} className="nav-link" onClick={() => handleNavClick(link.href.substring(1))}>
                                 {link.label}
                             </a>
                             <div className="circle"></div>
